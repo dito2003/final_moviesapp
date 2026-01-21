@@ -9,9 +9,12 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface MovieDao {
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertMovies(movies: List<Movie>)
-
     @Query("SELECT * FROM movies")
-    fun getMovies(): Flow<List<Movie>>
+    fun getAllMovies(): Flow<List<Movie>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertAll(movies: List<Movie>)
+
+    @Query("DELETE FROM movies")
+    suspend fun deleteAll()
 }

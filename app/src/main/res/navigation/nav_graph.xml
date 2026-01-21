@@ -1,21 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
-<navigation
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
     app:startDestination="@id/moviesFragment">
 
     <fragment
         android:id="@+id/moviesFragment"
-        android:name="com.example.final_project.ui.movies.MoviesFragment"
-        android:label="Movies" />
+        android:name="com.example.final_project.MoviesFragment"
+        android:label="MoviesFragment"
+        tools:layout="@layout/fragment_movies">
+        <action
+            android:id="@+id/action_moviesFragment_to_detailsFragment"
+            app:destination="@id/detailsFragment" />
+    </fragment>
 
     <fragment
         android:id="@+id/detailsFragment"
-        android:name="com.example.final_project.ui.details.DetailsFragment"
-        android:label="Details" />
-
-    <fragment
-        android:id="@+id/favoritesFragment"
-        android:name="com.example.final_project.ui.favorites.FavoritesFragment"
-        android:label="Favorites" />
+        android:name="com.example.final_project.DetailsFragment"
+        android:label="DetailsFragment"
+        tools:layout="@layout/fragment_details">
+        <argument
+            android:name="movieTitle"
+            app:argType="string" />
+        <argument
+            android:name="moviePosterUrl"
+            app:argType="string" />
+        <argument
+            android:name="moviePlot"
+            app:argType="string" />
+    </fragment>
 </navigation>
